@@ -1,1 +1,29 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter_28pt-Regular.ttf');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter_28pt-Medium.ttf');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter_28pt-SemiBold.ttf');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter_28pt-Bold.ttf');
+  font-weight: 700;
+}
+
 @import 'tailwindcss';
+
+@theme {
+  --font-inter: Inter;
+}

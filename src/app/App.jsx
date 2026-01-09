@@ -1,7 +1,19 @@
 import { useState } from 'react'
 
+function FriendList() {
+  const [friends, setFriends] = useState(['Emmei', 'Jack', 'John'])
+
+  return (
+    <ul>
+      {friends.map(friend => {
+        return <li>{friend}</li>
+      })}
+    </ul>
+  )
+}
+
 function Count() {
-  const [count, setCount] = useState(10)
+  const [count, setCount] = useState(10) // Scalar Data. Know that UI=f(state)
 
   function handleCount() {
     setCount(prev => prev + 1)
@@ -21,14 +33,12 @@ function Count() {
 function App() {
   return (
     <div className="min-h-screen px-4 md:px-5">
-      <h1 className="text-xl font-inter font-semibold">Frontend Architecture Bootstrapped</h1>
+      <h1 className="text-xl mb-5 font-inter font-semibold">Frontend Architecture Bootstrapped</h1>
 
       <div className="">
         <Count />
-        <Count />
-        <Count />
-        <Count />
-        <Count />
+
+        <FriendList />
       </div>
     </div>
   )

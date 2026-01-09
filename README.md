@@ -35,3 +35,13 @@ useMemo(()=>numbers.reduce((acc, num)=>acc+num,0),[numbers]);
 - useMemo() takes the function and that fxn does the calculation and the list of dependencies in an array. Dependency Array should be what we are calculating from.
 
 Now, the function will only run when the dependecy array changes.
+
+Question) When to use useMemo() and when not to use:
+We use useMemo() for:
+
+1. Expensive Scalar calculations
+2. Whencalculating and returning Arrays/objects because React compares Arrays and Objects by References. So its important to stabilize them. For examples sorting array on each render would be considered as an Expensive calculation.
+
+When not to use:
+
+1. For simple scalar calculations, such as additing two numbers. It will be an overhead

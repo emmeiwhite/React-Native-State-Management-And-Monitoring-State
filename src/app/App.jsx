@@ -20,7 +20,9 @@ function App() {
   const [num2, setNum2] = useState(0)
 
   // Derived State , useMemo overhead to be used for small operations
-  let sum = useMemo(() => num1 + num2, [num1, num2])
+  // let sum = useMemo(() => num1 + num2, [num1, num2])
+
+  let sum = num1 + num2
 
   return (
     <div className="px-4 md:px-5">

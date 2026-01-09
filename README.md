@@ -16,3 +16,22 @@
 2. useReducer(): Another Native way to store state in connection with a component,just like useState()
 
 - useReducer() is a nice way of managing more complex state
+
+## Three hooks to Observe/Monitor state: useMemo(), useCallback() and useEffect()
+
+1. useMemo(): Think of it as 'use calculated value'.
+
+Imagine we are calculating a value from a list of number array ([10, 20, 30]), Assume finding sum with reduce function:
+
+const total = numbers.reduce((acc, num)=>acc+num,0)
+
+The total will be calculated each time the component re-renders.
+Now, imagine that the array is really large with 1000's of values. In that case doing calculations each time on re-render is a costly operation. This is where useMemo() comes to rescue.
+
+With useMemo(), the operation is only performed when the values in the array change, otherwise the function is ignored.
+
+useMemo(()=>numbers.reduce((acc, num)=>acc+num,0),[numbers]);
+
+- useMemo() takes the function and that fxn does the calculation and the list of dependencies in an array. Dependency Array should be what we are calculating from.
+
+Now, the function will only run when the dependecy array changes.

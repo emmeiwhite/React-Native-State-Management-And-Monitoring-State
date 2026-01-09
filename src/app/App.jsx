@@ -14,6 +14,14 @@ function App() {
 
   const sortedFriends = useMemo(() => [...friends].sort(), [friends])
 
+  // When to not use useMemo: For simple calculations:
+
+  const [num1, setNum1] = useState(0)
+  const [num2, setNum2] = useState(0)
+
+  // Derived State , useMemo overhead to be used for small operations
+  let sum = useMemo(() => num1 + num2, [num1, num2])
+
   return (
     <div className="px-4 md:px-5">
       <h1>
@@ -27,6 +35,21 @@ function App() {
           <li>{friend}</li>
         ))}
       </ul>
+
+      <div className="mt-5 w-96 flex justify-between">
+        <button
+          className="border px-2 py-1 rounded"
+          onClick={() => setNum1(prev => prev + 1)}>
+          Number1: {num1}
+        </button>
+        <button
+          className="border px-2 py-1 rounded"
+          onClick={() => setNum2(prev => prev + 1)}>
+          Number2: {num2}
+        </button>
+      </div>
+
+      <h2>Total: {sum}</h2>
     </div>
   )
 }

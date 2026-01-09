@@ -3,12 +3,39 @@ import { useState } from 'react'
 function FriendList() {
   const [friends, setFriends] = useState(['Emmei', 'Jack', 'John'])
 
+  const [newFriend, setNewFriend] = useState(() => 'Rouf')
+
+  function handleAddFriend() {
+    if (!newFriend) return
+
+    // Batching in React-17 onwards
+    setFriends([...friends, newFriend])
+    setNewFriend('')
+  }
+
   return (
-    <ul>
-      {friends.map(friend => {
-        return <li>{friend}</li>
-      })}
-    </ul>
+    <div>
+      <ul>
+        {friends.map(friend => {
+          return <li>{friend}</li>
+        })}
+      </ul>
+
+      {/* Task: Add new friend */}
+      <input
+        type="text"
+        name={newFriend}
+        onChange={e => setNewFriend(e.target.value)}
+        placeholder="add new friend"
+        className="border rounded px-2 py-1"
+      />
+
+      <button
+        onClick={handleAddFriend}
+        className="border px-2 py-1 rounded">
+        Add Friend
+      </button>
+    </div>
   )
 }
 

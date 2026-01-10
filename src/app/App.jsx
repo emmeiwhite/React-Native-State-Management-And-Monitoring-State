@@ -1,17 +1,29 @@
 import { useState } from 'react'
 import { memo } from 'react'
 
-function Friend({ friend }) {
-  return <p>{friend}</p>
+function Friend({ friend, removeFriend }) {
+  return (
+    <div className="flex gap-5">
+      <p>{friend.name}</p>
+      <button
+        className="border px-3 py-1 rounded-2xl"
+        onClick={() => removeFriend(friend.id)}>
+        Delete
+      </button>
+    </div>
+  )
 }
 
-const FriendList = memo(function ({ friends }) {
+// FriendList is memoized component, but then why is FriendList re-rendering on count changes. The reason is removeFriend function gets created on each re-render of the App Component whenever count updates its state and a new reference is allocated to it. For this reason FriendList sees a new removeFriend reference each time and hence calls it.
+
+const FriendList = memo(function ({ friends, removeFriend }) {
   return (
     <div className="mt-6 max-w-sm mx-auto space-y-2">
       {friends.map(friend => (
         <Friend
           key={friend.id}
-          friend={friend.name}
+          friend={friend}
+          removeFriend={removeFriend}
         />
       ))}
     </div>
@@ -20,7 +32,7 @@ const FriendList = memo(function ({ friends }) {
 
 export default function App() {
   const [count, setCount] = useState(0)
-  const [friends] = useState([
+  const [friends, setFriends] = useState([
     { id: 1, name: 'Ayaan', age: 24 },
     { id: 2, name: 'Zara', age: 22 },
     { id: 3, name: 'Imran', age: 28 }
@@ -28,6 +40,10 @@ export default function App() {
 
   function handleCount() {
     setCount(prev => prev + 1)
+  }
+
+  function removeFriend(id) {
+    setFriends(friends.filter(friend => friend.id !== id))
   }
 
   return (
@@ -38,7 +54,10 @@ export default function App() {
         Count {count}
       </button>
 
-      <FriendList friends={friends} />
+      <FriendList
+        friends={friends}
+        removeFriend={removeFriend}
+      />
     </div>
   )
 }

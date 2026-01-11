@@ -10,6 +10,13 @@ export default function App() {
   }, [])
 
   const [selectedName, setSelectedName] = useState(null)
+  const [selectedNameDetails, setSelectedNameDetails] = useState(null)
+
+  useEffect(() => {
+    fetch(`/${selectedName}.json`)
+      .then(response => response.json())
+      .then(data => setSelectedNameDetails(data))
+  }, [selectedName])
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
@@ -21,13 +28,14 @@ export default function App() {
         {names.map(name => (
           <button
             className="border px-2 py-1 rounded"
-            onClick={() => setSelectedName(name)}>
+            onClick={() => setSelectedName(name)}
+            key={name}>
             {name}
           </button>
         ))}
       </div>
 
-      <p>Selected Name : {selectedName}</p>
+      <p>Selected Name : {JSON.stringify(selectedNameDetails)}</p>
     </div>
   )
 }

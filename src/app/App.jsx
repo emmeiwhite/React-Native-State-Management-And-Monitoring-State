@@ -9,16 +9,13 @@ export default function App() {
       .then(data => setNames(data))
   }, [])
 
-  const [selectedName, setSelectedName] = useState(null)
   const [selectedNameDetails, setSelectedNameDetails] = useState(null)
 
-  useEffect(() => {
-    if (selectedName) {
-      fetch(`/${selectedName}.json`)
-        .then(response => response.json())
-        .then(data => setSelectedNameDetails(data))
-    }
-  }, [selectedName])
+  function onSelectNameChange(name) {
+    fetch(`/${name}.json`)
+      .then(response => response.json())
+      .then(data => setSelectedNameDetails(data))
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
@@ -30,14 +27,16 @@ export default function App() {
         {names.map(name => (
           <button
             className="border px-2 py-1 rounded"
-            onClick={() => setSelectedName(name)}
+            onClick={() => onSelectNameChange(name)}
             key={name}>
             {name}
           </button>
         ))}
       </div>
 
-      <p>Selected Name : {JSON.stringify(selectedNameDetails)}</p>
+      <p>
+        <strong>Selected Name: </strong> {JSON.stringify(selectedNameDetails)}
+      </p>
     </div>
   )
 }

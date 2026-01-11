@@ -45,3 +45,10 @@ We use useMemo() for:
 When not to use:
 
 1. For simple scalar calculations, such as additing two numbers. It will be an overhead
+
+2. useCallback(): It memoizes function references. And is used only when there is a memoized child component to which a functional prop is passed!
+
+3. useEffect(): Manages our side-effects - API calls, DOM manipulations, localStorage access etc
+
+4. useRef(): useRef preserves values between re-renders but does not trigger a re-render itself. Used for:
+   a) Getting reference to an HTML element.

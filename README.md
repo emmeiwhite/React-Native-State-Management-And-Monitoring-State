@@ -52,3 +52,4 @@ When not to use:
 
 4. useRef(): useRef preserves values between re-renders but does not trigger a re-render itself. Used for:
    a) Getting reference to an HTML element.
+   b) Maintaining state which doesn't trigger a re-render but is preserved

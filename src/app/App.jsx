@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { memo } from 'react'
 
 function Friend({ friend, removeFriend }) {
@@ -42,9 +42,11 @@ export default function App() {
     setCount(prev => prev + 1)
   }
 
-  function removeFriend(id) {
-    setFriends(friends.filter(friend => friend.id !== id))
-  }
+  // Get re-created each time that the component re-renders from count state updates, and we will stop that with useCallback book
+
+  const removeFriend = useCallback(id => {
+    setFriends(prevFriends => prevFriends.filter(friend => friend.id !== id))
+  }, [])
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">

@@ -13,9 +13,11 @@ export default function App() {
   const [selectedNameDetails, setSelectedNameDetails] = useState(null)
 
   useEffect(() => {
-    fetch(`/${selectedName}.json`)
-      .then(response => response.json())
-      .then(data => setSelectedNameDetails(data))
+    if (selectedName) {
+      fetch(`/${selectedName}.json`)
+        .then(response => response.json())
+        .then(data => setSelectedNameDetails(data))
+    }
   }, [selectedName])
 
   return (

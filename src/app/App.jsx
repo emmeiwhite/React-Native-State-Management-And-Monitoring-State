@@ -1,5 +1,28 @@
 import { useEffect, useState } from 'react'
 
+function StopWatch() {
+  const [time, setTime] = useState(0)
+
+  // DOM Manipulation in useEffect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(prev => prev + 1)
+    }, 1000)
+
+    // Cleanup Function
+    return () => {
+      clearInterval(interval)
+    }
+  }, [])
+  return (
+    <div>
+      <p>
+        Time : <strong>{time}</strong>
+      </p>
+    </div>
+  )
+}
+
 export default function App() {
   const [names, setNames] = useState([])
 
@@ -19,9 +42,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
-      <h1>
-        <strong>useEffect:</strong> Fetching data for now
-      </h1>
+      <StopWatch />
 
       <div className="flex gap-4 mb-5">
         {names.map(name => (
